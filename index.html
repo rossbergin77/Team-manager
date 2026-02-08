@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+        <link rel="stylesheet" type="text/css" href="style.css" />
+        <meta charset="utf-8" />
+    </head>
+    <body>
+        <main>
+            <div id="firstMenu">
+                <h2>Team Manager</h2>
+                <label for="maxPlayers">How many players on the team?</label><br />
+                <input type="text" id="maxPlayers" /><br /><br />
+                <input type="submit" value="Create Team" onclick="createTeamOfPlayers()" />
+            </div>
+
+            <div id="mainMenu" class="hidden">
+                <h2>Main Menu</h2>
+
+                <input type="radio" id="addPlayer" name="menuOption" /><label for="addPlayer">Add a Player</label><br />
+                <input type="radio" id="addPlayerRatings" name="menuOption" /><label for="addPlayerRatings"
+                    >Add Player Ratings</label
+                ><br />
+                <input type="radio" id="addToSquad" name="menuOption" /><label for="addToSquad"
+                    >Add a Player to the Squad</label
+                ><br />
+                <input type="radio" id="removeFromSquad" name="menuOption" /><label for="removeFromSquad"
+                    >Remove a Player from the Squad</label
+                ><br />
+                <input type="radio" id="listPlayers" name="menuOption" /><label for="listPlayers"
+                    >List All Players</label
+                ><br />
+                <input type="radio" id="listSquadPlayers" name="menuOption" /><label for="listSquadPlayers"
+                    >List All Players Currently on the Squad</label
+                ><br />
+                <input type="radio" id="listPlayersAboveAverage" name="menuOption" /><label
+                    for="listPlayersAboveAverage"
+                    >List Players Whose Average Rating is Greater Than a Given Average</label
+                ><br />
+                <input type="radio" id="listPlayersAverage" name="menuOption" /><label for="listPlayersAverage"
+                    >List the Players' Names with Their Average Ratings</label
+                ><br />
+                <input type="radio" id="averageOfPlayers" name="menuOption" /><label for="averageOfPlayers"
+                    >Display Average Player Rating</label
+                ><br />
+                <input type="radio" id="lowestRatingPlayer" name="menuOption" /><label for="lowestRatingPlayer"
+                    >Display Player with the Lowest Average Rating</label
+                ><br />
+                <input type="radio" id="highestRatingPlayer" name="menuOption" /><label for="highestRatingPlayer"
+                    >Display Player with the Highest Average Rating</label
+                ><br />
+                <input type="radio" id="exit" name="menuOption" /><label for="exit">Exit</label><br /><br />
+
+                <input type="submit" value="Select Option" onclick="mainMenuSelection()" />
+            </div>
+
+            <div id="addPlayerMenu" class="hidden">
+                <h3>Add New Player</h3>
+
+                <label for="name">Player Name:</label><br />
+                <input type="text" id="name" /><br /><br />
+
+                <label for="playerNumber">Player Number (1-23):</label><br />
+                <input type="text" id="playerNumber" /><br /><br />
+
+                <label>Is player in squad?</label><br />
+                <input type="radio" id="yes" name="currentSquad" value="true" /><label for="yes">Yes</label><br />
+                <input type="radio" id="no" name="currentSquad" value="false" /><label for="no">No</label><br /><br />
+
+                <input type="submit" value="Add Player" onclick="addPlayer()" />
+                <input type="button" value="Back to Menu" onclick="returnToMainMenu()" />
+            </div>
+
+            <div id="output" class="hidden"></div>
+        </main>
+
+        <script src="player.js"></script>
+        <script src="team.js"></script>
+        <script src="sketch.js"></script>
+    </body>
+</html>
